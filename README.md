@@ -6,7 +6,7 @@
 
 A make.fun entry for [The Most Honest Warning Label for Humans](https://make.fun/bounty/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6).
 
-`main.ts` (Node 22, stdlib only) writes one original single-line warning label for the box of a human being — 21 words, 129 characters — to `/output/entry.txt`:
+`main.ts` (Node 22, stdlib only) writes one original single-line warning label for the box of a human being — 21 words, 127 characters — to `/output/entry.txt`:
 
 > WARNING: Contents will insist they are fine while actively falling apart; handle gently, feed on time, never ask 'are you mad?'
 
