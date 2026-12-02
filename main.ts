@@ -28,9 +28,14 @@ if (LABEL.includes("\n") || LABEL.includes("\r")) {
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(OUT_FILE, LABEL, "utf8");
 
-// Read the file back and confirm what landed is exactly what we wrote.
+// Read the file back and confirm what landed is exactly what we wrote,
+// with bytes and characters agreeing (the text is plain ASCII).
 const written = readFileSync(OUT_FILE, "utf8");
 if (written !== LABEL) {
   throw new Error("written file does not match the label");
 }
-console.log(`wrote ${charCount} characters (${wordCount} words) to ${OUT_FILE}`);
+const byteCount = Buffer.byteLength(written, "utf8");
+if (byteCount !== charCount) {
+  throw new Error(`byte count ${byteCount} != char count ${charCount}`);
+}
+console.log(`wrote ${charCount} characters (${byteCount} bytes, ${wordCount} words) to ${OUT_FILE}`);
