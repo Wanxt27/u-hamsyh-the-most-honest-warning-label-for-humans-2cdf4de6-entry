@@ -1,7 +1,7 @@
 // The Most Honest Warning Label for Humans — make.fun entry (program/v1).
 // Writes one original one-line warning label for the box of a human being
 // to /output/entry.txt. Node 22, stdlib only, no network, no dependencies.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const LABEL =
   "WARNING: Contents will insist they are fine while actively falling apart; handle gently, feed on time, never ask 'are you mad?'";
@@ -27,4 +27,10 @@ if (LABEL.includes("\n") || LABEL.includes("\r")) {
 
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(OUT_FILE, LABEL, "utf8");
+
+// Read the file back and confirm what landed is exactly what we wrote.
+const written = readFileSync(OUT_FILE, "utf8");
+if (written !== LABEL) {
+  throw new Error("written file does not match the label");
+}
 console.log(`wrote ${charCount} characters (${wordCount} words) to ${OUT_FILE}`);
